@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Assistent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container" id="auth-container">
+        <header>
+            <h1>Coach Assistent</h1>
+            <p>Log in om je teams te beheren</p>
+        </header>
+        <main id="login-view" class="view-section active">
+            <section class="card">
+                <h2>Inloggen</h2>
+                <div class="input-group">
+                    <input type="text" id="login-username" placeholder="Gebruikersnaam">
+                    <input type="password" id="login-password" placeholder="Wachtwoord">
+                </div>
+                <button id="login-btn" class="btn-action">Inloggen</button>
+                <p style="margin-top: 12px; text-align: center;">
+                    Nog geen account? <button id="show-register-btn" class="btn-text">Registreer hier</button>
+                </p>
+            </section>
+        </main>
+
+        <main id="register-view" class="view-section hidden">
+            <section class="card">
+                <h2>Registreren</h2>
+                <div class="input-group">
+                    <input type="text" id="reg-username" placeholder="Kies Gebruikersnaam">
+                    <input type="password" id="reg-password" placeholder="Kies Wachtwoord">
+                </div>
+                <button id="register-btn" class="btn-action">Account Aanmaken</button>
+                <p style="margin-top: 12px; text-align: center;">
+                    Al een account? <button id="show-login-btn" class="btn-text">Log hier in</button>
+                </p>
+            </section>
+        </main>
+
+        <main id="team-select-view" class="view-section hidden">
+            <section class="card">
+                <h2>Mijn Teams</h2>
+                <div id="team-list-container" class="team-list">
+                    <!-- Teams go here -->
+                </div>
+                <div class="input-group"
+                    style="margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px;">
+                    <input type="text" id="new-team-name" placeholder="Naam nieuw team">
+                    <button id="create-team-btn" class="btn-primary">Team Aanmaken</button>
+                </div>
+                <button id="logout-btn" class="btn-text danger" style="margin-top: 20px;">Uitloggen</button>
+            </section>
+        </main>
+    </div>
+
+    <div class="container hidden" id="app-container">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <button id="back-to-teams-btn" class="btn-text">← Terug naar Teams</button>
+                <span id="current-user-display" style="font-weight: 600; color: var(--primary-dark);"></span>
+            </div>
+            <h1 id="team-title">Team Dashboard</h1>
+            <p>Beheer je opstelling en wedstrijden</p>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-target="setup-view">Wedstrijd & Team</button>
+                <button class="nav-tab" data-target="stats-view">Statistieken</button>
+                <button class="nav-tab" data-target="settings-view">Instellingen</button>
+            </div>
+        </header>
+
+        <main id="setup-view" class="view-section active">
+            <section class="card" id="team-list">
+                <div class="list-header">
+                    <span>Spelerslijst</span>
+                </div>
+                <div id="player-list" class="player-list">
+                    <!-- Players will be added here -->
+                </div>
+            </section>
+
+            <section class="card" id="actions-card">
+                <div class="input-group" style="margin-bottom: 16px;">
+                    <label for="keeper-select" style="width: 100%; font-weight: 600; margin-bottom: 8px;">Wie is de keeper vandaag?</label>
+                    <select id="keeper-select" style="width: 100%; padding: 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--background); font-size: 1rem;">
+                        <option value="">-- Kies een keeper --</option>
+                    </select>
+                </div>
+                <button id="generate-btn" class="btn-action">Genereer Schema</button>
+            </section>
+
+            <section class="card hidden" id="results">
+                <h2>3. Speelschema</h2>
+                <div class="schedule-controls">
+                    <p class="hint-text">💡 Tip: Klik op twee spelers om ze van plek te wisselen.</p>
+                </div>
+                <div id="schedule-output"></div>
+
+                <div class="save-match-area">
+                    <h3>Wedstrijd Opslaan</h3>
+                    <div class="input-group-row">
+                        <input type="text" id="match-name" placeholder="Tegenstander / Datum">
+                        <button id="save-match-btn" class="btn-primary">Opslaan & Historie Bijwerken</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <main id="stats-view" class="view-section hidden">
+            <section class="card">
+                <h2>Statistieken Overzicht</h2>
+                <div class="stats-summary">
+                    <div class="stat-card">
+                        <h3>Gespeelde Wedstrijden</h3>
+                        <span id="total-matches-count">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Totaal Minuten Team</h3>
+                        <span id="total-team-minutes">0</span>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table id="stats-table">
+                        <thead>
+                            <tr>
+                                <th>Speler</th>
+                                <th>Totaal Min.</th>
+                                <th>Gemiddeld</th>
+                                <th>Laatste Wedstrijd</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Stats rows -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="match-history-list" id="match-history-list">
+                    <h3>Opgeslagen Wedstrijden</h3>
+                    <!-- List of saved matches -->
+                </div>
+            </section>
+        </main>
+
+        <main id="settings-view" class="view-section hidden">
+            <section class="card">
+                <h2>Nieuwe Speler Toevoegen</h2>
+                <div class="input-group">
+                    <input type="text" id="player-name" placeholder="Naam speler">
+                    <div class="position-selector">
+                        <label><input type="checkbox" value="Aanvaller"> Aanvaller</label>
+                        <label><input type="checkbox" value="Middenvelder"> Middenvelder</label>
+                        <label><input type="checkbox" value="Verdediger"> Verdediger</label>
+                        <label><input type="checkbox" value="Keeper"> Keeper</label>
+                    </div>
+                    <button id="add-player-btn" class="btn-primary">Toevoegen</button>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Regels & Instellingen</h2>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="match-duration">Wedstrijdduur (min)</label>
+                        <input type="number" id="match-duration" value="50">
+                    </div>
+                    <div class="setting-item">
+                        <label for="sub-interval">Wissel elke (min)</label>
+                        <input type="number" id="sub-interval" value="12.5">
+                    </div>
+                    <div class="setting-item">
+                        <label for="field-players">Spelers in veld (excl. keeper)</label>
+                        <input type="number" id="field-players" value="5">
+                    </div>
+                    <div class="setting-item">
+                        <label for="formation">Ideale Opstelling (V-M-A)</label>
+                        <input type="text" id="formation" value="2-1-2" placeholder="Bijv. 2-1-2">
+                        <small style="color: var(--text-light); display: block; margin-top: 4px;">Aantal Verdedigers -
+                            Middenvelders - Aanvallers</small>
+                    </div>
+                    <div class="setting-item">
+                        <label for="penalty-minutes">Strafminuten (Te laat/Gemist)</label>
+                        <input type="number" id="penalty-minutes" value="12.5">
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Spelers Beheren (Verwijderen)</h2>
+                <div id="settings-player-list" class="player-list">
+                    <!-- List for deleting players -->
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>Data Beheer</h2>
+                <div class="settings-actions">
+                    <button id="reset-history-btn" class="btn-secondary">Reset Historie (Alle spelers op 0)</button>
+                    <button id="export-data-btn" class="btn-secondary">Backup Maken (Export)</button>
+                    <div class="import-group">
+                        <input type="file" id="import-file" accept=".json" style="display: none;">
+                        <button id="import-data-btn" class="btn-secondary">Backup Terugzetten (Import)</button>
+                    </div>
+                    <button id="clear-all-data-btn" class="btn-text danger">Alles Wissen (Reset App)</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Speler Bewerken</h3>
+            <input type="hidden" id="edit-id">
+            <div class="form-group">
+                <label>Naam</label>
+                <input type="text" id="edit-name">
+            </div>
+            <div class="form-group">
+                <label>Posities</label>
+                <div class="position-selector" id="edit-positions">
+                    <label><input type="checkbox" value="Aanvaller"> Aanvaller</label>
+                    <label><input type="checkbox" value="Middenvelder"> Middenvelder</label>
+                    <label><input type="checkbox" value="Verdediger"> Verdediger</label>
+                    <label><input type="checkbox" value="Keeper"> Keeper</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Historische Minuten (Totaal gespeeld)</label>
+                <input type="number" id="edit-history" value="0">
+            </div>
+            <div class="modal-actions">
+                <button id="cancel-edit-btn" class="btn-secondary">Annuleren</button>
+                <button id="save-edit-btn" class="btn-primary">Opslaan</button>
+            </div>
+        </div>
+    </div>
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h2 id="confirm-title">Weet je het zeker?</h2>
+            <p id="confirm-message">Deze actie kan niet ongedaan worden gemaakt.</p>
+            <div class="modal-actions">
+                <button id="confirm-cancel-btn" class="btn-secondary">Annuleren</button>
+                <button id="confirm-ok-btn" class="btn-primary" style="background: var(--danger);">Verwijderen</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
